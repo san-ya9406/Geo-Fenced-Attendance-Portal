@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CF GOLD-SILVER THEME */
+:root{
+--color-slate-50:#fafafa;--color-slate-100:#f2f2f3;--color-slate-200:#e3e4e7;--color-slate-300:#c9cbd0;--color-slate-400:#a3a6ad;--color-slate-500:#7d8087;--color-slate-600:#5a5c62;--color-slate-700:#3d3e43;--color-slate-800:#26272a;--color-slate-900:#17171a;--color-slate-950:#0b0b0c;
+--color-amber-50:#fffbeb;--color-amber-100:#fdf3c4;--color-amber-200:#f9e48f;--color-amber-300:#f4d160;--color-amber-400:#e8b931;--color-amber-500:#d4a017;--color-amber-600:#b8860b;--color-amber-700:#8f6a0a;--color-amber-800:#6b500a;--color-amber-900:#4a380b;--color-amber-950:#2a2006;
+--color-yellow-300:#f4d160;--color-yellow-400:#e8b931;--color-yellow-500:#d4a017;
+}
+html{background:#050505}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#1b1810 0%,#0a0a0a 55%,#030303 100%) fixed;color:#f1f1f2}
+[class*="bg-[#070707]"]{background:transparent!important}
+[class*="bg-[radial-gradient(ellipse_at_top"]{background:transparent!important}
+@keyframes cfSpin{to{transform:rotate(360deg)}}
+@keyframes cfSpinRev{to{transform:rotate(-360deg)}}
+@keyframes cfTwinkle{0%,100%{opacity:.2}50%{opacity:1}}
+@keyframes cfBreath{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes cfRise{from{opacity:0;transform:translateY(14px)}}
+@keyframes cfShineBtn{0%{transform:translateX(-130%) skewX(-20deg)}55%,100%{transform:translateX(270%) skewX(-20deg)}}
+@keyframes cfBorderGlow{0%,100%{box-shadow:0 0 0 rgba(212,175,55,0)}50%{box-shadow:0 0 24px rgba(232,185,49,.25)}}
+/* shining gold+silver circles */
+body::before{content:'';position:fixed;inset:0;margin:auto;width:min(112vmin,980px);height:min(112vmin,980px);border-radius:50%;z-index:-1;pointer-events:none;opacity:.6;
+background:conic-gradient(from 0deg,#8a6d1d,#ffe58a,#ffffff,#c4c8ce,#7d8187,#c4c8ce,#fff6c8,#e8b931,#8a6d1d);
+-webkit-mask:radial-gradient(circle,transparent 61%,#000 61.8%,#000 64%,transparent 64.8%);mask:radial-gradient(circle,transparent 61%,#000 61.8%,#000 64%,transparent 64.8%);
+animation:cfSpin 24s linear infinite}
+body::after{content:'';position:fixed;inset:0;margin:auto;width:min(76vmin,680px);height:min(76vmin,680px);border-radius:50%;z-index:-1;pointer-events:none;opacity:.5;
+background:conic-gradient(from 90deg,#e8b931,#ffffff,#9ea3aa,#fff1a8,#c4c8ce,#b8860b,#ffffff,#e8b931);
+-webkit-mask:radial-gradient(circle,transparent 66%,#000 66.8%,#000 68.2%,transparent 69%);mask:radial-gradient(circle,transparent 66%,#000 66.8%,#000 68.2%,transparent 69%);
+animation:cfSpinRev 16s linear infinite}
+html::after{content:'';position:fixed;inset:0;margin:auto;width:min(120vmin,1000px);height:min(120vmin,1000px);border-radius:50%;z-index:-1;pointer-events:none;
+background:radial-gradient(circle,rgba(255,215,110,.13) 0%,rgba(200,204,210,.06) 38%,transparent 62%);animation:cfBreath 7s ease-in-out infinite}
+html::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+background-image:radial-gradient(1.6px 1.6px at 12% 22%,#fff6c8,transparent),radial-gradient(1.4px 1.4px at 82% 18%,#fff,transparent),radial-gradient(1.8px 1.8px at 66% 74%,#ffe58a,transparent),radial-gradient(1.3px 1.3px at 28% 82%,#e3e4e7,transparent),radial-gradient(1.5px 1.5px at 92% 58%,#fff6c8,transparent),radial-gradient(1.3px 1.3px at 6% 60%,#fff,transparent);
+animation:cfTwinkle 3.8s ease-in-out infinite}
+/* more motion */
+[class*="rounded-3xl"],[class*="rounded-2xl"],.cf-glass-card{animation:cfRise .6s cubic-bezier(.16,1,.3,1) backwards}
+.cf-glass-card{animation:cfRise .6s cubic-bezier(.16,1,.3,1) backwards,cfBorderGlow 5s ease-in-out infinite}
+.cf-btn-gold{position:relative;overflow:hidden;background:linear-gradient(135deg,#fff1a8 0%,#e8b931 45%,#c9cbd0 100%)!important}
+.cf-btn-gold::after{content:'';position:absolute;inset:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:cfShineBtn 3.6s ease-in-out infinite;pointer-events:none}
+button{transition:filter .2s ease,box-shadow .2s ease}
+button:not(:disabled):hover{filter:brightness(1.12);box-shadow:0 6px 22px rgba(232,185,49,.28)}
+::selection{background:#e8b931;color:#0b0b0c}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-track{background:#0a0a0a}
+::-webkit-scrollbar-thumb{background:linear-gradient(#e8b931,#c4c8ce);border-radius:9px}
+@media (prefers-reduced-motion:reduce){body::before,body::after,html::after,html::before,.cf-btn-gold::after{animation:none}}
+
+    button,[role="button"],select,summary,label[for]{cursor:pointer}
+button:disabled{cursor:not-allowed}
